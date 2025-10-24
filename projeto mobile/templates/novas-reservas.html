@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Reserva - Laboratórios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Estilos específicos para esta página */
+        body { padding: 24px; display: block; }
+        header { max-width: 1100px; margin: 0 auto 24px auto; }
+        main {
+            max-width: 600px; margin: 40px auto; background: var(--card, #fff);
+            padding: 25px; border-radius: 12px; box-shadow: var(--shadow);
+        }
+        h2 { text-align: center; margin-bottom: 20px; }
+        label { display: block; font-weight: 500; margin: 12px 0 6px; color: var(--text, #222); }
+        select, input[type="text"] {
+            width: 100%; padding: 10px; border: 1px solid rgba(16,24,40,0.06); 
+            border-radius: 10px; font-size: 15px; background: white; outline: none;
+        }
+        button {
+            width: 100%; background: var(--accent, #2563eb); color: white; border: none;
+            padding: 12px; border-radius: 8px; margin-top: 20px; font-size: 16px;
+            cursor: pointer; transition: 0.2s;
+        }
+        button:hover { background: #3e5ae0; }
+        .active-page { color: white !important; }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <a href="{{ url_for('index') }}" class="brand">
+            <div class="logo">3C</div>
+            <h1>Sistema de Laboratórios</h1>
+        </a>
+        <nav>
+            <a href="{{ url_for('index') }}">Início</a>
+            <a href="{{ url_for('novas_reservas') }}" class="active-page">Nova Reserva</a>
+            <a href="{{ url_for('horarios') }}">Horários</a>
+            <a href="{{ url_for('area_professor') }}" class="primary">Área do Professor</a>
+        </nav>
+    </header>
+
+    <main>
+
+        
+        <h2>Solicitação de Reserva</h2>
+        
+        <form method="POST" action="{{ url_for('novas_reservas') }}">
+            
+            <label for="laboratorio">Laboratório</label>
+            <select id="laboratorio" name="laboratorio" required>
+                <option value="" disabled selected>Selecione o Laboratório</option>
+                <option value="Laboratorio 1">Laboratório 1 - Informática</option>
+                <option value="Laboratorio 2">Laboratório 2 - Multimídia</option>
+                <option value="Laboratorio 3">Laboratório 3 - Física/Química</option>
+                <option value="Laboratorio 4">Laboratório 4 - Robótica</option>
+            </select>
+
+            <label for="horario">Horário</label>
+            <select id="horario" name="horario" required>
+                <option value="" disabled selected>Selecione o Bloco de Horário</option>
+                <option value="08:00 - 09:00">08:00 - 09:00</option>
+                <option value="09:00 - 10:00">09:00 - 10:00</option>
+                <option value="10:00 - 11:00">10:00 - 11:00</option>
+                <option value="11:00 - 12:00">11:00 - 12:00</option>
+                <option value="14:00 - 15:00">14:00 - 15:00</option>
+                <option value="15:00 - 16:00">15:00 - 16:00</option>
+                <option value="16:00 - 17:00">16:00 - 17:00</option>
+            </select>
+            
+            <label for="turma">Turma</label>
+            <input type="text" id="turma" name="turma" placeholder="Ex: 3º Ano B ou Eletiva de Robótica" required>
+
+            <label for="professor">Seu Nome (Professor)</label>
+            <input type="text" id="professor" name="professor" placeholder="Seu nome completo" required>
+            
+            <label for="data_reserva">Data da Reserva</label>
+            <input type="date" id="data_reserva" name="data_reserva" required>
+
+            <button type="submit">Confirmar Solicitação</button>
+        </form>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

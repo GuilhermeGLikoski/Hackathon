@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmação de Presença</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Estilos específicos */
+        body { padding: 24px; display: flex; flex-direction: column; align-items: center; }
+        header { width: 100%; max-width: 1100px; margin-bottom: 24px; }
+        main {
+            max-width: 600px; width: 100%; margin: 50px auto; background: var(--card, #fff);
+            padding: 30px; border-radius: 16px; box-shadow: var(--shadow); text-align: center;
+        }
+        video { width: 100%; border-radius: 10px; border: 1px solid var(--border, #ddd); margin-top: 20px; }
+        input {
+            width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(16,24,40,0.06);
+            font-size: 15px; margin-top: 20px; outline: none;
+        }
+        button {
+            width: 100%; margin-top: 15px; background: var(--accent, #2563eb); color: white; border: none;
+            padding: 12px; border-radius: 8px; cursor: pointer;
+        }
+        button:hover { background: #3e5ae0; }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <a href="{{ url_for('index') }}" class="brand">
+            <div class="logo">3C</div>
+            <h1>Sistema de Laboratórios</h1>
+        </a>
+        <nav>
+            <a href="{{ url_for('index') }}">Início</a>
+            <a href="{{ url_for('novas_reservas') }}">Nova Reserva</a>
+            <a href="{{ url_for('horarios') }}">Horários</a>
+            <a href="{{ url_for('area_professor') }}" class="primary active-page">Área do Professor</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Confirmação de Uso do Laboratório</h2>
+        <p style="color: var(--muted);">Use este recurso para confirmar que você está no laboratório.</p>
+
+        <div style="background: #eee; height: 200px; display: grid; place-items: center; border-radius: 10px;">
+            <p>Simulação de Leitor de QR Code / Webcam</p>
+        </div>
+        
+        <input type="text" placeholder="Ou digite o código da reserva/laboratório..." style="margin-top: 40px;">
+
+        <button onclick="alert('Check-in Confirmado!')">Confirmar Presença</button>
+
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

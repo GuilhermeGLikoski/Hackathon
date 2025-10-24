@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Gestão de Laboratórios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="wrap">
+        
+        <header>
+            <a href="{{ url_for('index') }}" class="brand">
+                <div class="logo">3C</div>
+                <h1>Sistema de Laboratórios</h1>
+            </a>
+            <nav>
+                <a href="{{ url_for('index') }}" class="active-page">Início</a>
+                <a href="{{ url_for('novas_reservas') }}">Nova Reserva</a> 
+                <a href="{{ url_for('horarios') }}">Horários</a>
+                <a href="{{ url_for('area_professor') }}" class="primary">Área do Professor</a>
+            </nav>
+        </header>
+
+        <div class="hero">
+            <div class="left">
+                <h1>Bem-vindo ao Painel de Controle, Professor(a)!</h1>
+                <p>Gerencie suas reservas, verifique a disponibilidade e reporte problemas de forma rápida e eficiente.</p>
+                <div class="cta">
+                    <a href="{{ url_for('novas_reservas') }}" class="btn primary">Reservar Laboratório Agora</a>
+                    <a href="{{ url_for('horarios') }}" class="btn ghost">Ver Calendário Completo</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="cards">
+                <div class="card">
+                    <h3>Reservas de Hoje</h3>
+                    <p>Total: <span class="num">{{ reservas_hoje }}</span></p>
+                </div>
+                <div class="card">
+                    <h3>Próxima Aula</h3>
+                    <p>Lab 1 - 10:00 - 3º Ano B</p>
+                </div>
+                <div class="card">
+                    <h3>Problemas Pendentes</h3>
+                    <p>Equipamentos offline: <span class="num">{{ equipamentos_offline }}</span></p>
+                </div>
+                <div class="card">
+                    <h3>Laboratórios Livres</h3>
+                    <p>Labs disponíveis agora: 3</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Reportar Problema / Feedback</h3>
+                <p style="margin-bottom: 15px; font-size: 14px; color: var(--muted);">Encontrou um erro ou um equipamento quebrado? Avise-nos!</p>
+                
+                <form method="POST" action="{{ url_for('enviar_feedback') }}">
+                    <label for="nome">Seu Nome</label>
+                    <input type="text" id="nome" name="nome" required>
+
+                    <label for="mensagem">Mensagem / Descrição do Problema</label>
+                    <textarea id="mensagem" name="mensagem" required></textarea>
+
+                    <button class="btn primary" type="submit" style="margin-top: 20px;">Enviar Feedback</button>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Sistema de Laboratórios. Todos os direitos reservados.</p>
+            <p>Desenvolvido para o 3C</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
